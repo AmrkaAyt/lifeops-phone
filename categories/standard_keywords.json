@@ -1,0 +1,24 @@
+{
+  "comment": "The standard category catalogue (ADR-0010, amended 2026-11-26). Go embeds this file; the Android build generates StandardCategories.kt from it. Ids are stable; keywords are lower case and matched as substrings of merchant and text. User categories are user data and live in the databases, not here.",
+  "categories": [
+    {"id": "groceries", "label": "Продукты", "direction": "OUTFLOW", "keywords": ["magnum", "galmart", "small", "supermarket", "супермаркет", "minimarket", "vkus mart", "продукт", "анвар", "metro"]},
+    {"id": "food", "label": "Кафе и еда", "direction": "OUTFLOW", "keywords": ["coffee", "кофе", "кафе", "cafe", "restaurant", "ресторан", "доставк", "wolt", "glovo", "chocofood", "burger", "pizza", "пицц", "обед", "ужин", "завтрак", "butcher", "buhen", "asau", "кинь-двинь", "ariya hospitality"]},
+    {"id": "transport", "label": "Транспорт", "direction": "OUTFLOW", "keywords": ["yandex.go", "yandex go", "uber", "taxi", "такси", "indriver", "jet sharing", "onay", "бензин", "азс", "helios", "sinooil", "qazaq oil", "парковк"]},
+    {"id": "shopping", "label": "Покупки", "direction": "OUTFLOW", "keywords": ["kaspi магазин", "wildberries", "ozon", "lamoda", "sulpak", "technodom", "mechta", "одежд"]},
+    {"id": "subscriptions", "label": "Подписки", "direction": "OUTFLOW", "keywords": ["openai", "chatgpt", "apple.com", "netflix", "spotify", "steam", "youtube", "google", "yandex plus", "подписк"]},
+    {"id": "utilities", "label": "Связь и ЖКХ", "direction": "OUTFLOW", "keywords": ["телеком", "telecom", "beeline", "kcell", "tele2", "altel", "ерц", "коммунал", "интернет", "пенсионные взносы", "социальные отчисления"]},
+    {"id": "healthcare", "label": "Здоровье", "direction": "OUTFLOW", "keywords": ["аптека", "apteka", "клиник", "clinic", "стоматолог", "invitro", "olymp", "медицин", "medical", "врач", "анализ"]},
+    {"id": "entertainment", "label": "Развлечения", "direction": "OUTFLOW", "keywords": ["кино", "cinema", "kinopark", "chaplin", "театр", "концерт", "ticketon"]},
+    {"id": "travel", "label": "Путешествия", "direction": "OUTFLOW", "keywords": ["aviata", "booking", "air astana", "scat", "fly arystan", "отель", "hotel", "авиабилет"]},
+    {"id": "transfers", "label": "Переводы людям", "direction": "OUTFLOW", "keywords": []},
+    {"id": "own_transfer", "label": "Между своими счетами", "direction": "BOTH", "keywords": []},
+    {"id": "fees", "label": "Комиссии", "direction": "OUTFLOW", "keywords": ["комисси", "fee"]},
+    {"id": "cash", "label": "Наличные", "direction": "OUTFLOW", "keywords": []},
+    {"id": "loans", "label": "Кредиты и рассрочки", "direction": "OUTFLOW", "keywords": ["погашение кредита", "рассрочк"]},
+    {"id": "other", "label": "Другое", "direction": "OUTFLOW", "keywords": []},
+    {"id": "income", "label": "Доход", "direction": "INFLOW", "keywords": []},
+    {"id": "incoming", "label": "Поступления", "direction": "INFLOW", "keywords": []},
+    {"id": "refund", "label": "Возвраты", "direction": "INFLOW", "keywords": []},
+    {"id": "cashback", "label": "Кешбэк", "direction": "INFLOW", "keywords": []}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "comment": "Shared categorisation examples. Go runs every case with its MCC and expects category. Kotlin runs the same cases without MCC and expects kotlin_category (empty: no guess, the phone asks). Cases without MCC expect the same result on both.",
+  "examples": [
+    {"merchant": "MAGNUM CASH&CARRY", "kind": "purchase", "direction": "outflow", "category": "groceries", "kotlin_category": "groceries"},
+    {"merchant": "Yandex.Go", "kind": "purchase", "direction": "outflow", "category": "transport", "kotlin_category": "transport"},
+    {"merchant": "Аптека Садыхан", "kind": "purchase", "direction": "outflow", "category": "healthcare", "kotlin_category": "healthcare"},
+    {"merchant": "OPENAI *CHATGPT SUBSCR", "kind": "purchase", "direction": "outflow", "category": "subscriptions", "kotlin_category": "subscriptions"},
+    {"merchant": "ZZ UNKNOWN SHOP", "kind": "purchase", "direction": "outflow", "mcc": "5812", "category": "food", "kotlin_category": ""},
+    {"merchant": "ZZ UNKNOWN SHOP", "kind": "purchase", "direction": "outflow", "mcc": "5732", "category": "shopping", "kotlin_category": ""},
+    {"merchant": "ZZ UNKNOWN SHOP", "kind": "purchase", "direction": "outflow", "category": "other", "kotlin_category": ""},
+    {"merchant": "SMALL MARKET", "kind": "purchase", "direction": "outflow", "mcc": "5812", "category": "groceries", "kotlin_category": "groceries"},
+    {"merchant": "Банкомат", "kind": "withdrawal", "direction": "outflow", "category": "cash", "kotlin_category": "cash"},
+    {"merchant": "Комиссия за перевод", "kind": "fee", "direction": "outflow", "category": "fees", "kotlin_category": "fees"},
+    {"merchant": "Иван И.", "kind": "transfer", "direction": "outflow", "category": "transfers", "kotlin_category": "transfers"},
+    {"merchant": "Возврат", "kind": "refund", "direction": "inflow", "category": "refund", "kotlin_category": "refund"},
+    {"merchant": "Кешбэк", "kind": "cashback", "direction": "inflow", "category": "cashback", "kotlin_category": "cashback"},
+    {"merchant": "Перевод от Иван И.", "kind": "transfer", "direction": "inflow", "category": "incoming", "kotlin_category": "incoming"}
+  ]
+}

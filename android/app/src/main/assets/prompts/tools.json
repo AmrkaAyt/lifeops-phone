@@ -1,0 +1,72 @@
+{
+  "version": "tools-2026-11-25.1",
+  "tools": [
+    {
+      "name": "spending_summary",
+      "description": "Итоги трат за период: всего потрачено, прошлый период для сравнения, поступления, кешбэк, суммы по категориям, топ магазинов, число операций и неуточнённых. За целый месяц — ещё и лимиты. Используй для вопросов «сколько потратил», «на что», «куда ушли деньги», «больше или меньше чем раньше». Задай period, либо period=\"custom\" с from и to (включительно). Пример: {\"period\": \"week\"}. Пример: {\"period\": \"custom\", \"from\": \"2026-11-01\", \"to\": \"2026-11-15\"}.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "string",
+            "enum": ["today", "yesterday", "week", "last_week", "month", "last_month", "custom"],
+            "description": "week — с понедельника этой недели; month — с 1-го числа этого месяца."
+          },
+          "from": {"type": "string", "description": "YYYY-MM-DD, только для custom"},
+          "to": {"type": "string", "description": "YYYY-MM-DD включительно, только для custom"}
+        },
+        "required": ["period"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_operations",
+      "description": "Отдельные операции за даты from–to (включительно), новые сначала: время, сумма, валюта, направление, категория, магазин или псевдоним человека, заметка. Используй для вопросов про один магазин, одного человека, самую крупную покупку или когда нужны сами операции. category — название категории из списка; merchant — часть названия магазина или псевдоним вроде «Человек 1». Пример: {\"from\": \"2026-11-01\", \"to\": \"2026-11-25\", \"merchant\": \"Magnum\", \"limit\": 100}.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "from": {"type": "string", "description": "YYYY-MM-DD"},
+          "to": {"type": "string", "description": "YYYY-MM-DD включительно"},
+          "category": {"type": "string"},
+          "merchant": {"type": "string"},
+          "limit": {"type": "integer", "minimum": 1, "maximum": 100, "description": "по умолчанию 30"}
+        },
+        "required": ["from", "to"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "budgets",
+      "description": "Лимиты на месяц: для каждой категории с лимитом — лимит, потрачено, процент и сколько дней осталось. Используй для вопросов про лимиты и бюджет. month — YYYY-MM, по умолчанию текущий. Пример: {}. Пример: {\"month\": \"2026-10\"}.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "month": {"type": "string", "description": "YYYY-MM"}
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "daily_summaries",
+      "description": "Сводки с компьютера по дням за from–to (включительно, не больше 92 дней): сон в минутах, шаги, время за компьютером, думскроллинг, приёмы пищи, вес. Дня нет — значит сводки за него нет. Используй для вопросов про сон, активность, шаги, вес. Пример: {\"from\": \"2026-11-18\", \"to\": \"2026-11-24\"}.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "from": {"type": "string", "description": "YYYY-MM-DD"},
+          "to": {"type": "string", "description": "YYYY-MM-DD включительно"}
+        },
+        "required": ["from", "to"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "categories",
+      "description": "Список категорий трат и поступлений. Он уже дан в начале разговора; вызывай, только если нужно проверить название. Пример: {}.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- The Telegram bot (stage 4, ADR-0007). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Screen time (stage 6): app sessions, screen-on periods, unlocks from
+         UsageStatsManager. Granted by the owner in system settings
+         («Доступ к истории использования»), not by a dialog. -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+    <!-- NFC places (stage 6): reads and writes the house's LifeOps tags. Not a
+         required feature: the app installs and works without NFC. -->
+    <uses-permission android:name="android.permission.NFC" />
+
+    <!-- Counting repetitions by exhale: asked at the first press of «Считать по
+         выдоху», read only until «Стоп». Loudness only: nothing is recorded,
+         kept or sent (BreathCapture). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <!-- Health Connect (stage 6, ADR-0009): read only, asked in Settings → «Здоровье». -->
+    <uses-permission android:name="android.permission.health.READ_SLEEP" />
+    <uses-permission android:name="android.permission.health.READ_STEPS" />
+    <uses-permission android:name="android.permission.health.READ_WEIGHT" />
+    <uses-permission android:name="android.permission.health.READ_BODY_FAT" />
+    <uses-permission android:name="android.permission.health.READ_LEAN_BODY_MASS" />
+    <uses-permission android:name="android.permission.health.READ_BONE_MASS" />
+    <uses-permission android:name="android.permission.health.READ_BODY_WATER_MASS" />
+    <uses-permission android:name="android.permission.health.READ_HEART_RATE" />
+    <uses-permission android:name="android.permission.health.READ_RESTING_HEART_RATE" />
+    <uses-permission android:name="android.permission.health.READ_EXERCISE" />
+    <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_HISTORY" />
+    <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND" />
+
+    <!-- The Health Connect app on Android 13 and earlier. -->
+    <queries>
+        <package android:name="com.google.android.apps.healthdata" />
+    <!-- App groups (ticket 07): the apps used this week are shown by their
+         name, so launchable apps must be visible to the package manager
+         (Android 11+). Only names are read; nothing is listed or sent. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:label="LifeOps"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:theme="@android:style/Theme.DeviceDefault.DayNight">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Why health data is read: Health Connect asks only when the app
+             shows this. Android 13 and earlier open it by the rationale
+             action, 14 and later through the alias below. -->
+        <activity
+            android:name=".HealthRationaleActivity"
+            android:exported="true"
+            android:label="LifeOps: данные здоровья">
+            <intent-filter>
+                <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
+            </intent-filter>
+        </activity>
+
+        <activity-alias
+            android:name="ViewPermissionUsageActivity"
+            android:exported="true"
+            android:targetActivity=".HealthRationaleActivity"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- A LifeOps NFC tag (lifeops:tag/<id>): taken by this app alone,
+             so Android opens no chooser. Translucent: a known tag is
+             recorded and the screen closes; only a new one asks. -->
+        <activity
+            android:name=".TagActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="kz.lifeops.phone.nfc"
+            android:theme="@style/Theme.LifeOps.Tag">
+            <intent-filter>
+                <action android:name="android.nfc.action.NDEF_DISCOVERED" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="lifeops" />
+            </intent-filter>
+        </activity>
+
+        <!-- Settings: NFC tags. -->
+        <activity
+            android:name=".TagsActivity"
+            android:exported="false" />
+
+        <service
+            android:name=".BankNotificationListener"
+
+            android:exported="true"
+            android:label="LifeOps: банковские уведомления"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- Taps on the "на что потрачено?" notification. -->
+        <receiver
+            android:name=".AnswerReceiver"
+            android:exported="false" />
+
+        <!-- Water: a press on the notification's «+ стакан» or on the widget. -->
+        <receiver
+            android:name=".WaterReceiver"
+            android:exported="false" />
+
+        <!-- The home-screen widget of water. It shows a count of glasses only. -->
+        <receiver
+            android:name=".WaterWidget"
+            android:exported="false"
+            android:label="LifeOps: вода">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/water_widget_info" />
+        </receiver>
+
+        <!-- The Telegram bot. specialUse, not dataSync: on Android 15 dataSync
+             is limited to 6 hours a day, and the bot holds one long poll all
+             day. The app is sideloaded, so no Play review applies. -->
+        <service
+            android:name=".BotService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Telegram bot for the owner's own data" />
+        </service>
+
+        <!-- Starts the bot after a reboot or an update, and on the report alarm. -->
+        <receiver
+            android:name=".BotStarter"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Cable commands (sync, identify, pair), sent by `adb shell am
+             broadcast`. DUMP is held by the adb shell and not grantable to
+             ordinary apps, so only the computer at the other end of the cable
+             can send them. -->
+        <receiver
+            android:name=".CableSyncReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="kz.lifeops.phone.CABLE_SYNC" />
+                <action android:name="kz.lifeops.phone.IDENTIFY" />
+                <action android:name="kz.lifeops.phone.PAIR" />
+                <action android:name="kz.lifeops.phone.SECRETS" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

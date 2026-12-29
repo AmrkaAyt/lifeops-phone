@@ -1,0 +1,53 @@
+{
+  "comment": "The standard app group catalogue (stage 6 §5, CONTEXT \"App group\", ADR-0010 as a pattern). Go embeds this file; the Android build generates StandardAppGroups.kt from it. Ids are stable and are what summaries carry. A package is grouped by the owner's override (user data, synced), else by this list, else «другое». counted: false marks a group reports leave out (launchers, system UI, settings: time on them is not use of an app). Browsers are listed in «другое» on purpose: a browser says nothing about what was read. Packages are exact Android application ids.",
+  "groups": [
+    {"id": "social", "label": "Соцсети", "counted": true, "packages": [
+      "com.instagram.android", "com.instagram.barcelona", "com.instagram.lite",
+      "com.zhiliaoapp.musically", "com.ss.android.ugc.trill", "com.zhiliaoapp.musically.go",
+      "com.vkontakte.android", "ru.ok.android", "com.facebook.katana", "com.facebook.lite",
+      "com.twitter.android", "com.reddit.frontpage", "com.pinterest", "com.snapchat.android",
+      "com.tumblr", "ru.dzen.app", "ru.zen.android"
+    ]},
+    {"id": "video", "label": "Видео", "counted": true, "packages": [
+      "com.google.android.youtube", "app.revanced.android.youtube", "com.google.android.apps.youtube.kids",
+      "com.netflix.mediaclient", "tv.twitch.android.app", "ru.rutube.app", "com.vk.vkvideo",
+      "ru.kinopoisk", "ru.ivi.client", "com.disney.disneyplus", "com.amazon.avod.thirdpartyclient",
+      "org.videolan.vlc", "com.mxtech.videoplayer.ad", "com.samsung.android.video"
+    ]},
+    {"id": "messengers", "label": "Мессенджеры", "counted": true, "packages": [
+      "org.telegram.messenger", "org.telegram.messenger.web", "org.thunderdog.challegram",
+      "com.whatsapp", "com.whatsapp.w4b", "com.viber.voip", "com.discord", "com.facebook.orca",
+      "org.thoughtcrime.securesms", "com.skype.raider", "com.samsung.android.messaging",
+      "com.google.android.apps.messaging", "com.samsung.android.dialer", "com.google.android.dialer"
+    ]},
+    {"id": "games", "label": "Игры", "counted": true, "packages": [
+      "com.supercell.clashofclans", "com.supercell.clashroyale", "com.supercell.brawlstars",
+      "com.king.candycrushsaga", "com.tencent.ig", "com.mojang.minecraftpe", "com.roblox.client",
+      "com.miHoYo.GenshinImpact", "com.activision.callofduty.shooter", "com.dts.freefireth",
+      "com.chess", "org.lichess.mobileapp"
+    ]},
+    {"id": "work", "label": "Работа и учёба", "counted": true, "packages": [
+      "com.google.android.gm", "com.microsoft.office.outlook", "com.microsoft.teams", "com.slack",
+      "us.zoom.videomeetings", "com.google.android.apps.tachyon", "com.google.android.apps.docs",
+      "com.google.android.apps.docs.editors.docs", "com.google.android.apps.docs.editors.sheets",
+      "com.google.android.apps.docs.editors.slides", "com.microsoft.office.officehubrow",
+      "com.notion.id", "com.todoist", "com.google.android.calendar", "com.samsung.android.calendar",
+      "com.google.android.keep", "com.samsung.android.app.notes", "com.linkedin.android",
+      "com.github.android", "com.duolingo", "org.coursera.android", "com.anthropic.claude",
+      "com.openai.chatgpt"
+    ]},
+    {"id": "finance", "label": "Финансы", "counted": true, "packages": [
+      "kz.kaspi.mobile", "kz.halyk.onlinebank", "kz.freedom.bank", "kz.forte.bank"
+    ]},
+    {"id": "other", "label": "Другое", "counted": true, "packages": [
+      "com.android.chrome", "com.sec.android.app.sbrowser", "org.mozilla.firefox",
+      "com.yandex.browser", "com.microsoft.emmx", "com.opera.browser"
+    ]},
+    {"id": "system", "label": "Система", "counted": false, "packages": [
+      "com.sec.android.app.launcher", "com.google.android.apps.nexuslauncher", "com.android.launcher3",
+      "com.miui.home", "com.huawei.android.launcher", "com.android.systemui", "com.android.settings",
+      "com.android.permissioncontroller", "com.google.android.permissioncontroller",
+      "com.android.packageinstaller", "com.google.android.packageinstaller"
+    ]}
+  ]
+}

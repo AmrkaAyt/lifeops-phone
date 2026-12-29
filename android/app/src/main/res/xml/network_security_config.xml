@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The full node is reached over the USB cable (adb reverse to the phone's
+     own 127.0.0.1) or, optionally, the home LAN. Plain HTTP is allowed so the
+     phone can talk to the API without a certificate; every request carries the
+     device key. HTTPS arrives with external mode (ADR-0006). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

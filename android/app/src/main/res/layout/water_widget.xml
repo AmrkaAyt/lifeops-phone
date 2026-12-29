@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RemoteViews needs a layout. The whole widget is one picture drawn by WaterWidget. -->
+<ImageView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/water_widget"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:contentDescription="Вода"
+    android:scaleType="fitCenter" />

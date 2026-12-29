@@ -1,0 +1,11 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+# Signing material never enters the repo (stage 2, D4). It lives in
+# %LOCALAPPDATA%\LifeOpsToolchain\keys\.
+keystore.properties
+*.jks
+*.keystore
+lineage.bin

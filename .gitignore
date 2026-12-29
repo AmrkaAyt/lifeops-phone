@@ -1,0 +1,8 @@
+# Built files and signing material never enter the repository.
+dist/
+*.apk
+*.jks
+*.keystore
+keystore.properties
+lineage.bin
+.env
